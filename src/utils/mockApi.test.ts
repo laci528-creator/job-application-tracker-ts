@@ -1,4 +1,11 @@
-import { describe, it, expect } from "vitest";
+import {
+    describe,
+    it,
+    expect,
+    vi,
+    beforeEach,
+    afterEach
+} from "vitest";
 import { fetchValidatedData } from "./mockApi";
 
 function isNumber(value: unknown): value is number {
@@ -12,16 +19,29 @@ function isString(value: unknown): value is string {
 
 describe("fetchValidatedData", () => {
 
+        beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    // Tesztek
+
     it("should return valid data", async () => {
 
         // Arrange
         const data = 42;
 
         // Act
-        const result = await fetchValidatedData(data, isNumber);
+        const result = fetchValidatedData(data, isNumber);
+
+        await vi.advanceTimersByTimeAsync(1500);
 
         // Assert
-        expect(result).toBe(42);
+        await expect(result).resolves.toBe(42);
+
 
     });
 
@@ -33,6 +53,8 @@ describe("fetchValidatedData", () => {
 
         // Act
         const result = fetchValidatedData(data, isString);
+
+        await vi.advanceTimersByTimeAsync(1500);
 
         // Assert
         await expect(result).resolves.toBe("Hello TypeScript");
@@ -48,8 +70,15 @@ describe("fetchValidatedData", () => {
         const result = fetchValidatedData(data, isNumber);
 
         // Assert
-        await expect(result).rejects.toThrow("Invalid API response");
+        const assertion = expect(result).rejects.toThrow("Invalid API response");
+
+        await vi.advanceTimersByTimeAsync(1500);
+
+        await assertion;
 
     });
+
+
+
 
 });
