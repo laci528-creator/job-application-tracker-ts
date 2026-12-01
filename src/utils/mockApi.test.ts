@@ -6,7 +6,9 @@ import {
     beforeEach,
     afterEach
 } from "vitest";
-import { fetchValidatedData } from "./mockApi";
+import { fetchValidatedData, fetchApplications } from "./mockApi";
+
+import { isJobApplicationArray } from "./validation";
 
 function isNumber(value: unknown): value is number {
     return typeof value === "number";
@@ -80,5 +82,53 @@ describe("fetchValidatedData", () => {
 
 
 
+
+});
+
+
+describe("fetchApplications", () => {
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it("should return a valid array of job applications", async () => {
+
+        // Act
+        const result = fetchApplications();
+
+        await vi.advanceTimersByTimeAsync(1500);
+
+        const data = await result;
+        
+        expect(isJobApplicationArray(data)).toBe(true);
+
+        // Assert
+        expect(isJobApplicationArray(data)).toBe(true);
+
+        expect(data).toHaveLength(2);
+
+        expect(data[0]).toMatchObject({
+        id: 1,
+        company: "Company A",
+        position: "Software Engineer",
+        status: "applied",
+        notes: "junior position",
+        });
+
+        expect(data[1]).toMatchObject({
+        id: 2,
+        company: "Company B",
+        position: "Frontend Developer",
+        status: "interview",
+        notes: null,
+        });
+
+
+    });
 
 });
