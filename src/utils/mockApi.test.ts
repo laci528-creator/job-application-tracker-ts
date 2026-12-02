@@ -21,7 +21,7 @@ function isString(value: unknown): value is string {
 
 describe("fetchValidatedData", () => {
 
-        beforeEach(() => {
+    beforeEach(() => {
         vi.useFakeTimers();
     });
 
@@ -104,7 +104,7 @@ describe("fetchApplications", () => {
         await vi.advanceTimersByTimeAsync(1500);
 
         const data = await result;
-        
+
         expect(isJobApplicationArray(data)).toBe(true);
 
         // Assert
@@ -113,19 +113,19 @@ describe("fetchApplications", () => {
         expect(data).toHaveLength(2);
 
         expect(data[0]).toMatchObject({
-        id: 1,
-        company: "Company A",
-        position: "Software Engineer",
-        status: "applied",
-        notes: "junior position",
+            id: 1,
+            company: "Company A",
+            position: "Software Engineer",
+            status: "applied",
+            notes: "junior position",
         });
 
         expect(data[1]).toMatchObject({
-        id: 2,
-        company: "Company B",
-        position: "Frontend Developer",
-        status: "interview",
-        notes: null,
+            id: 2,
+            company: "Company B",
+            position: "Frontend Developer",
+            status: "interview",
+            notes: null,
         });
 
 
