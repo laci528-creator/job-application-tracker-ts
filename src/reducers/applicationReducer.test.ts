@@ -8,7 +8,7 @@ describe("applicationReducer", () => {
 
     beforeEach(() => {
 
-            initialState = [{
+        initialState = [{
             id: 1,
             company: "Company A",
             position: "Software Engineer",
@@ -29,7 +29,7 @@ describe("applicationReducer", () => {
 
         const newApplication: JobApplication = {
             id: 3,
-            company: "Company C",   
+            company: "Company C",
             position: "Backend Developer",
             status: "offer",
             notes: "senior position",
@@ -37,7 +37,7 @@ describe("applicationReducer", () => {
 
 
         const addedJob = { type: "add", data: newApplication } as const;
-        const newState = applicationReducer(initialState, addedJob) ;
+        const newState = applicationReducer(initialState, addedJob);
         expect(newState).toHaveLength(3);
         expect(newState[2]).toEqual(newApplication);
         expect(newState[0]).toEqual(initialState[0]);
@@ -55,6 +55,45 @@ describe("applicationReducer", () => {
         expect(newState[0].id).not.toBe(1);
         expect(initialState).toHaveLength(2);
         expect(newState).not.toBe(initialState);
+
+    });
+
+    it("should handle 'update' action", () => {
+
+        const changes = { company: "Company A Updated", position: "Senior Software Engineer" };
+        const newState = applicationReducer(initialState, { type: "update", data: { id: 1, changes } });
+        expect(newState).toHaveLength(2);
+        expect(newState[0].company).toBe("Company A Updated");
+        expect(newState[0].position).toBe("Senior Software Engineer");
+        expect(newState[1]).toEqual(initialState[1]);
+
+        expect(newState[0].id).toBe(1);
+        expect(newState[0].status).toBe("applied");
+        expect(newState[0].notes).toBe("junior position");
+
+        expect(initialState[0].company).toBe("Company A");
+        expect(initialState[0].position).toBe("Software Engineer");
+
+        expect(newState[0]).not.toBe(initialState[0]);
+        expect(newState[1]).toBe(initialState[1]);
+
+        expect(newState).not.toBe(initialState);
+
+
+    });
+
+    it("should handle 'updateStatus' action", () => {
+
+        const newState = applicationReducer(initialState, { type: "updateStatus", data: { id: 1, newStatus: "offer" } });
+
+        expect(newState).toHaveLength(2);
+        expect(newState[0].status).toBe("offer");
+        expect(newState[1]).toEqual(initialState[1]);
+        expect(initialState[0].status).toBe("applied");
+        expect(newState).not.toBe(initialState);
+
+        expect(newState[0]).not.toBe(initialState[0]);
+        expect(newState[1]).toBe(initialState[1]);
 
     });
 
