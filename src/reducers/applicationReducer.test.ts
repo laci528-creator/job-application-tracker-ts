@@ -97,4 +97,67 @@ describe("applicationReducer", () => {
 
     });
 
+    it("should not remove any application if ID does not exist", () => {
+
+        // Arrange
+        const id = 99;
+
+        // Act
+
+        const newArray = applicationReducer(initialState, { type: "delete", data: id });
+
+        // Assert
+
+        expect(newArray).toHaveLength(2);
+        expect(newArray).toEqual(initialState);
+        expect(newArray).not.toBe(initialState);
+        expect(newArray[0]).toBe(initialState[0]);
+        expect(newArray[1]).toBe(initialState[1]);
+        expect(initialState).toHaveLength(2);
+
+
+    });
+
+    it("should not update any application if ID does not exist", () => {
+
+        // Arrange
+        const id = 99;
+        const changes = {
+            company: "Updated Company"
+        };
+
+        // Act
+        const newArray = applicationReducer(initialState, { type: "update", data: { id, changes } });
+
+        // Assert
+        expect(newArray).toHaveLength(2);
+        expect(newArray).toEqual(initialState);
+        expect(newArray).not.toBe(initialState);
+        expect(newArray[0]).toBe(initialState[0]);
+        expect(newArray[1]).toBe(initialState[1]);
+        expect(initialState).toHaveLength(2);
+
+    });
+
+    it("should not update any status if ID does not exist", () => {
+
+        // Arrange
+        const id = 99;
+        const newStatus = "offer";
+
+        // Act
+        const newArray = applicationReducer(initialState, { type: "updateStatus", data: { id, newStatus } });
+
+        // Assert
+        expect(newArray).toHaveLength(2);
+        expect(newArray).toEqual(initialState);
+        expect(newArray).not.toBe(initialState);
+        expect(newArray[0]).toBe(initialState[0]);
+        expect(newArray[1]).toBe(initialState[1]);
+        expect(initialState).toHaveLength(2);
+        expect(initialState[0].status).toBe("applied");
+        expect(initialState[1].status).toBe("interview");
+
+    });
+
 });
